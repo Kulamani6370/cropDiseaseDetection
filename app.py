@@ -5,7 +5,11 @@ import numpy as np
 from PIL import Image
 
 app = Flask(__name__)
-CORS(app)
+CORS(
+    app,
+    resources={r"/*": {"origins": "*"}},
+    supports_credentials=False
+)
 
 # Limit upload size (5 MB)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
